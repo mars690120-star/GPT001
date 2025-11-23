@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>義大癌治療醫院門診用藥指導服務滿意度問卷</title>
+
+<!-- 基本樣式（簡約醫療風） -->
+<style>
+  :root{
+    --bg:#f7fbfc;
+    --card:#ffffff;
+    --primary-blue:#0b6fa8;
+    --tech-green:#0fb68a;
+    --tech-gray:#8a8f95;
+    --muted:#6b7280;
+    --danger:#e03b3b;
+    --radius:10px;
+    --max-width:980px;
+    --gap:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Helvetica Neue", Arial;
+    background:linear-gradient(180deg, #f6fbfc 0%, var(--bg) 100%);
+    color:#0b2233;
+    padding:24px;
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{
+    width:100%;
+    max-width:var(--max-width);
+    background:var(--card);
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 8px 22px rgba(6,22,28,0.06);
+  }
+  header{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:64px;height:64px;border-radius:8px;
+    background:linear-gradient(135deg,var(--primary-blue),var(--tech-green));
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+    font-size:20px;
+  }
+  h1{
+    margin:0;font-size:20px;font-weight:700;
+    line-height:1.1;
+  }
+  .subtitle{color:var(--muted);font-size:13px;margin-top:6px;}
+  .top-right{
+    margin-left:auto;text-align:right;font-size:13px;
+  }
+  .tag{
+    display:inline-block;padding:6px 8px;border-radius:6px;background:#f0f7fb;color:var(--primary-blue);font-weight:600;font-size:12px;
+  }
+
+  form {display:block;margin-top:10px;}
+  .section{
+    border-radius:10px;padding:14px;background:linear-gradient(180deg,#fff, #fbfeff);margin-bottom:14px;
+    border:1px solid rgba(11,111,168,0.06);
+  }
+  .row{display:flex;gap:var(--gap);align-items:center;}
+  .col{flex:1;min-width:0}
+  label{display:block;font-size:13px;margin-bottom:6px;color:#163243}
+  input[type="text"], input[type="tel"], input[type="date"], select, textarea{
+    width:100%;padding:8px 10px;border-radius:8px;border:1px solid #d6e6ef;background:transparent;
+    font-size:14px;color:#032028;
+  }
+  textarea{min-height:80px;resize:vertical;padding-top:10px}
+  .small{font-size:12px;color:var(--muted)}
+  .inline{display:inline-flex;align-items:center;gap:8px}
+  .icon {width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:#f3fbfa;color:var(--tech-green)}
+  .btns{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;align-items:center}
+  button{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  .btn-save{background:var(--tech-green);color:white}
+  .btn-open{background:#e03b3b;color:white}
+  .btn-complete{background:var(--primary-blue);color:white}
+  .btn-reset{background:var(--tech-gray);color:white}
+  .muted-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* 問題列表 */
+  .q{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #eef6fa}
+  .q:last-child{border-bottom:0}
+  .q .qicon{width:36px;height:36px;border-radius:8px;background:#f0fbf8;display:flex;align-items:center;justify-content:center;color:var(--tech-green);font-weight:700}
+  .q .qbody{flex:1}
+  .choices{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .radio{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;border:1px solid #e6f3f9;
+  }
+  .radio input{appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid #bfcfe0;display:inline-block;background:transparent;position:relative;cursor:pointer}
+  .radio input:checked{background:var(--primary-blue);border-color:var(--primary-blue)}
+  .radio .rlabel{font-size:13px;color:#123542}
+
+  .error{color:var(--danger);font-size:12px;margin-top:6px}
+  .hidden{display:none}
+  .flex-between{display:flex;justify-content:space-between;align-items:center}
+  .signature-wrap{display:flex;gap:12px;align-items:flex-start}
+  .sig-canvas{border:1px dashed #cfeaf4;border-radius:8px;background:white}
+  .sig-actions{display:flex;gap:8px;margin-top:8px}
+
+  /* 列印/A4 專用修正：避免背景被切，使用白底卡片 */
+  @media print{
+    body{background:white;padding:0}
+    .wrap{box-shadow:none;border:0}
+    .btns, .top-controls {display:none}
+  }
+
+  /* 小螢幕 */
+  @media (max-width:720px){
+    .row{flex-direction:column}
+    .top-right{text-align:left;margin-top:8px}
+    .signature-wrap{flex-direction:column}
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div class="logo">YD</div>
+    <div>
+      <h1>義大癌治療醫院門診用藥指導服務滿意度問卷</h1>
+      <div class="subtitle">門診病人藥物衛教前後認知度調查及其滿意度調查表</div>
+    </div>
+    <div class="top-right">
+      <div style="margin-bottom:6px;"><strong>衛教編號：</strong><span id="eduId">—</span></div>
+      <div class="tag">請選擇語言 (TW 繁體中文)</div>
+    </div>
+  </header>
+
+  <div class="top-controls" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+    <label>
+      語言：
+      <select id="langSelect">
+        <option value="tw">TW 繁體中文（請選擇語言 / Please choose language）</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="th">ภาษาไทย</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </label>
+  </div>
+
+  <form id="surveyForm" onsubmit="return false;">
+    <!-- 病人基本資料 -->
+    <section class="section" id="section-patient">
+      <div class="flex-between">
+        <h3 style="margin:0">病人基本資料</h3>
+        <div class="small muted-note">請以英文或數字填寫病歷號/身分證等欄位</div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="row">
+          <div class="col">
+            <label>填表者</label>
+            <select id="filler">
+              <option value="self">病患本人</option>
+              <option value="proxy">代填者</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>關係（若代填）</label>
+            <input type="text" id="fillerRelation" placeholder="例如：子女/家屬（代填時填寫）" />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div class="col">
+            <label>病歷號 / 身分證號（只允許英文數字） <span class="small">*必填</span></label>
+            <input type="text" id="patientId" pattern="[A-Za-z0-9]+" placeholder="請輸入病歷號或身分證（英數）" />
+            <div class="error hidden" id="err-patientId">此欄位為必填且僅允許英文字母與數字</div>
+          </div>
+          <div class="col">
+            <label>姓名 <span class="small">*必填</span></label>
+            <input type="text" id="patientName" placeholder="病人姓名" />
+            <div class="error hidden" id="err-patientName">此欄位為必填</div>
+          </div>
+          <div class="col">
+            <label>聯絡電話（僅數字與＋） <span class="small">*必填</span></label>
+            <input type="tel" id="patientPhone" placeholder="+886912345678 或 0912345678"/>
+            <div class="error hidden" id="err-patientPhone">請輸入有效電話（僅數字與 +）</div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div class="col">
+            <label>教育程度</label>
+            <select id="education">
+              <option value="">請選擇</option>
+              <option>不識字</option>
+              <option>小學</option>
+              <option>國中</option>
+              <option>高中/職</option>
+              <option>大學/專科</option>
+              <option>碩士以上</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>語言偏好</label>
+            <select id="patientLang">
+              <option value="tw">繁體中文</option>
+              <option value="en">English</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="th">ภาษาไทย</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>填表日期</label>
+            <input type="date" id="fillDate" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 衛教藥師 -->
+    <section class="section" id="section-pharmacist">
+      <h3 style="margin:0">衛教藥師</h3>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+        <select id="pharmacistSelect"></select>
+        <button type="button" id="addPharmacistBtn" class="btn-reset" style="padding:8px 10px;font-size:13px">新增藥師</button>
+        <input type="datetime-local" id="eduDate" style="margin-left:auto" />
+      </div>
+      <div class="small muted-note" style="margin-top:6px">藥師與時間可維護，匯出 PDF 時藥師姓名需完整顯示</div>
+    </section>
+
+    <!-- 藥品選擇 -->
+    <section class="section" id="section-drugs">
+      <h3 style="margin:0">衛教藥品</h3>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <select id="drugSelect" style="flex:1"></select>
+        <button type="button" id="manageDrugs" class="btn-reset" style="padding:8px 10px;font-size:13px">維護藥品</button>
+      </div>
+      <div class="small muted-note" style="margin-top:6px">可從下拉選單選擇本次衛教藥品</div>
+    </section>
+
+    <!-- 問卷：認知度（前/後） -->
+    <section class="section" id="section-cognitive">
+      <h3 style="margin:0">藥物認知評估</h3>
+      <div class="small muted-note" style="margin-top:6px">請於「衛教前」與「衛教後」分別評估同一題目</div>
+
+      <div id="cognitiveList" style="margin-top:12px">
+        <!-- 範例題目（可擴充） -->
+      </div>
+    </section>
+
+    <!-- 滿意度 -->
+    <section class="section" id="section-satisfaction">
+      <h3 style="margin:0">滿意度調查</h3>
+      <div class="small muted-note" style="margin-top:6px">請依實際感受選擇</div>
+
+      <div id="satisfactionList" style="margin-top:12px">
+        <!-- 範例題目（可擴充） -->
+      </div>
+    </section>
+
+    <!-- 額外追蹤，同意電訪 -->
+    <section class="section" id="section-follow">
+      <h3 style="margin:0">後續電訪追蹤</h3>
+      <div style="margin-top:8px">為能持續關心您在回家後，對藥品的使用的情況是否正確，懇請提供合適的電訪時間及聯絡方式，謝謝您的協助！！</div>
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <label>是否願意藥師電訪？</label>
+          <select id="agreeCall">
+            <option value="no">不願意</option>
+            <option value="yes">願意</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>電訪時間</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <label class="inline"><input type="checkbox" name="callTime" value="morning"> 上午</label>
+            <label class="inline"><input type="checkbox" name="callTime" value="afternoon"> 下午</label>
+            <label class="inline">其他：<input type="text" id="callOther" placeholder="例：18:00-20:00" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <label>聯絡人</label>
+          <input type="text" id="contactPerson" placeholder="聯絡人姓名" />
+        </div>
+        <div class="col">
+          <label>聯絡電話</label>
+          <input type="tel" id="contactPhone" placeholder="聯絡電話" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 簽名 + 藥師顯示 -->
+    <section class="section" id="section-sign">
+      <div class="signature-wrap">
+        <div style="flex:1">
+          <label>病患手寫簽名（請於下方簽名） <span class="small">*必填</span></label>
+          <canvas id="sigCanvas" class="sig-canvas" width="720" height="220" style="width:100%;height:140px"></canvas>
+          <div class="sig-actions">
+            <button type="button" id="clearSig" class="btn-reset">清除簽名</button>
+            <div class="small muted-note">可使用觸控或滑鼠簽名</div>
+          </div>
+          <div class="error hidden" id="err-sign">簽名為必填</div>
+        </div>
+
+        <div style="width:320px">
+          <label>衛教藥師（顯示）</label>
+          <input type="text" id="pharmacistDisplay" readonly />
+          <div class="small muted-note" style="margin-top:8px">藥師姓名會於此顯示，並於 PDF/Excel 中完整呈現</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 個人資料保護聲明 -->
+    <section class="section" id="section-privacy">
+      <h3 style="margin:0">個人資料保護聲明</h3>
+      <div class="small muted-note" style="margin-top:8px">
+        本問卷所蒐集之個人資料（包含姓名、病歷號、聯絡電話等），僅限於義大癌治療醫院進行門診用藥指導服務品質評估及後續業務聯繫使用。本院將恪遵個人資料保護法及其相關規定，落實資料安全維護措施，確保您的個人隱私不外流，敬請安心填寫。
+      </div>
+    </section>
+
+    <!-- 功能按鈕 -->
+    <div class="btns">
+      <button type="button" id="btnSaveDraft" class="btn-save">暫存草稿</button>
+      <button type="button" id="btnOpenDraft" class="btn-open">開啟草稿</button>
+      <button type="button" id="btnComplete" class="btn-complete">完成 / 匯出</button>
+      <button type="button" id="btnReset" class="btn-reset">重置表單</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- External libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+/*
+  注意：所有資料處理皆在使用者端完成，程式碼中不得包含任何自動上傳個資的程式或第三方追蹤。
+  若需伺服器儲存，請在後端加入完整授權與加密流程，並取得使用者同意。
+*/
+
+/* ---------- 初始資料 & 多語系示範 ---------- */
+const LANG = {
+  tw: {
+    cognitiveTitles: [
+      "藥品用途是否理解",
+      "服用方式是否理解",
+      "副作用與注意事項是否理解"
+    ],
+    satisfactionTitles: [
+      "整體衛教滿意度",
+      "藥師說明清楚度",
+      "衛教過程的專業態度",
+      "目前的用藥，您是否願意藥師為您進行後續的電訪追蹤？"
+    ],
+    followText: "為能持續關心您在回家後，對藥品的使用的情況是否正確，懇請提供合適的電訪時間及聯絡方式，謝謝您的協助！！"
+  },
+  en: {
+    cognitiveTitles: [
+      "Understanding of medication purpose",
+      "Understanding of how to take",
+      "Understanding of side effects and precautions"
+    ],
+    satisfactionTitles: [
+      "Overall education satisfaction",
+      "Clarity of pharmacist explanation",
+      "Professional attitude during education",
+      "Are you willing to be followed up by phone regarding current medication?"
+    ],
+    followText: "To continuously check whether your medication usage at home is correct, please provide a suitable time and contact info for a follow-up call. Thank you!"
+  }
+  // 其餘語系可依需求擴充
+};
+
+const DEFAULT_DRUGS = ["藥品A","藥品B","藥品C"];
+const DEFAULT_PHARM = ["陳藥師","林藥師","張藥師"];
+
+/* ---------- Helper & DOM ---------- */
+const $ = id => document.getElementById(id);
+const cognitiveList = $("cognitiveList");
+const satisfactionList = $("satisfactionList");
+const pharmSelect = $("pharmacistSelect");
+const pharmacistDisplay = $("pharmacistDisplay");
+const drugSelect = $("drugSelect");
+const fillDate = $("fillDate");
+const eduDate = $("eduDate");
+const eduIdSpan = $("eduId");
+const patientIdEl = $("patientId");
+const patientNameEl = $("patientName");
+const patientPhoneEl = $("patientPhone");
+
+/* ---------- LocalStorage keys ---------- */
+const LS_KEYS = {
+  DRUGS: "yd_drugs_v1",
+  PHARMS: "yd_pharms_v1",
+  DRAFTS: "yd_drafts_v1" // stores map
+};
+
+/* ---------- 初始化資料 ---------- */
+function initStorageDefaults(){
+  if(!localStorage.getItem(LS_KEYS.DRUGS)) localStorage.setItem(LS_KEYS.DRUGS, JSON.stringify(DEFAULT_DRUGS));
+  if(!localStorage.getItem(LS_KEYS.PHARMS)) localStorage.setItem(LS_KEYS.PHARMS, JSON.stringify(DEFAULT_PHARM));
+}
+initStorageDefaults();
+
+function loadSelects(){
+  const drugs = JSON.parse(localStorage.getItem(LS_KEYS.DRUGS) || "[]");
+  drugSelect.innerHTML = "";
+  drugs.forEach(d=> { let o=document.createElement("option"); o.value=d; o.textContent=d; drugSelect.appendChild(o); });
+
+  const pharms = JSON.parse(localStorage.getItem(LS_KEYS.PHARMS) || "[]");
+  pharmSelect.innerHTML = "";
+  pharms.forEach(p=> { let o=document.createElement("option"); o.value=p; o.textContent=p; pharmSelect.appendChild(o); });
+}
+loadSelects();
+
+/* 當藥師選擇改變時同步顯示 */
+pharmSelect.addEventListener('change', ()=> {
+  pharmacistDisplay.value = pharmSelect.value || "";
+});
+$("addPharmacistBtn").addEventListener('click', ()=>{
+  const name = prompt("請輸入藥師姓名（新增）","");
+  if(name){ const arr = JSON.parse(localStorage.getItem(LS_KEYS.PHARMS)||"[]"); arr.push(name); localStorage.setItem(LS_KEYS.PHARMS, JSON.stringify(arr)); loadSelects(); }
+});
+
+/* 藥品管理 */
+$("manageDrugs").addEventListener('click', ()=> {
+  const d = prompt("請輸入欲新增藥品名稱（逗號分隔可新增多個）", "");
+  if(d){ const arr = JSON.parse(localStorage.getItem(LS_KEYS.DRUGS)||"[]"); d.split(",").map(s=>s.trim()).filter(Boolean).forEach(x=>arr.push(x)); localStorage.setItem(LS_KEYS.DRUGS, JSON.stringify(arr)); loadSelects(); }
+});
+
+/* ----------------- 產生問卷題目 ------------------ */
+function buildQuestions(lang="tw"){
+  cognitiveList.innerHTML = "";
+  satisfactionList.innerHTML = "";
+  const c = LANG[lang]?.cognitiveTitles || LANG.tw.cognitiveTitles;
+  const s = LANG[lang]?.satisfactionTitles || LANG.tw.satisfactionTitles;
+
+  c.forEach((title, idx)=>{
+    const id = `cog_${idx}`;
+    const html = `
+      <div class="q" id="${id}_wrap">
+        <div class="qicon">C</div>
+        <div class="qbody">
+          <div><strong>${title}</strong></div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <div style="flex:1">
+              <div class="small">衛教前</div>
+              <div class="choices" id="${id}_before"></div>
+            </div>
+            <div style="flex:1">
+              <div class="small">衛教後</div>
+              <div class="choices" id="${id}_after"></div>
+            </div>
+          </div>
+          <div class="error hidden" id="${id}_err">請完成此題</div>
+        </div>
+      </div>
+    `;
+    cognitiveList.insertAdjacentHTML('beforeend', html);
+    makeRadios(`${id}_before`, `${id}_before_choice`, ["非常不清楚","不清楚","普通","清楚","非常清楚"]);
+    makeRadios(`${id}_after`, `${id}_after_choice`, ["非常不清楚","不清楚","普通","清楚","非常清楚"]);
+  });
+
+  s.forEach((title, idx)=>{
+    const id = `sat_${idx}`;
+    const html = `
+      <div class="q" id="${id}_wrap">
+        <div class="qicon">S</div>
+        <div class="qbody">
+          <div><strong>${title}</strong></div>
+          <div class="choices" id="${id}_choices" style="margin-top:8px"></div>
+          <div class="error hidden" id="${id}_err">請完成此題</div>
+        </div>
+      </div>
+    `;
+    satisfactionList.insertAdjacentHTML('beforeend', html);
+    if(idx === 3){
+      // special: the follow-up question needs Yes/No plus details
+      makeRadios(`${id}_choices`, `${id}_choice`, ["非常不滿意","不滿意","尚可","滿意","非常滿意"], true);
+      // also append the phone/time area (will be shown only when yes in separate select)
+      // (We will also have the follow-up specific inputs in the follow section)
+    } else {
+      makeRadios(`${id}_choices`, `${id}_choice`, ["非常不滿意","不滿意","尚可","滿意","非常滿意"]);
+    }
+  });
+}
+function makeRadios(containerId, name, labels, larger=false){
+  const container = $ (containerId);
+  labels.forEach((lab,i)=>{
+    const id = `${name}_${i}`;
+    const div = document.createElement('label');
+    div.className = 'radio';
+    div.innerHTML = `<input type="radio" name="${name}" id="${id}" value="${lab}"><span class="rlabel">${lab}</span>`;
+    container.appendChild(div);
+  });
+}
+
+/* 初始語系與題目 */
+buildQuestions('tw');
+
+/* 語系切換（基礎示範） */
+$("langSelect").addEventListener('change', (e)=>{
+  const v = e.target.value;
+  buildQuestions(v);
+});
+
+/* ---------- Canvas 簽名板 ---------- */
+const canvas = $("sigCanvas");
+const ctx = canvas.getContext('2d');
+let drawing=false;
+let lastPos={x:0,y:0};
+function resizeCanvas(){
+  const ratio = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  canvas.width = Math.floor(w * ratio);
+  canvas.height = Math.floor(h * ratio);
+  canvas.style.height = (h) + "px";
+  canvas.style.width = (w) + "px";
+  ctx.scale(ratio, ratio);
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#123f52';
+  // If you want a faint guideline:
+  //ctx.fillStyle='rgba(0,0,0,0.02)'; ctx.fillRect(0,0,w,h);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPointerPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {x: clientX - rect.left, y: clientY - rect.top};
+}
+canvas.addEventListener('mousedown', (e)=>{ drawing=true; lastPos=getPointerPos(e); });
+canvas.addEventListener('touchstart', (e)=>{ drawing=true; lastPos=getPointerPos(e); e.preventDefault(); });
+canvas.addEventListener('mousemove', (e)=>{ if(!drawing) return; const p=getPointerPos(e); ctx.beginPath(); ctx.moveTo(lastPos.x,lastPos.y); ctx.lineTo(p.x,p.y); ctx.stroke(); lastPos=p; });
+canvas.addEventListener('touchmove', (e)=>{ if(!drawing) return; const p=getPointerPos(e); ctx.beginPath(); ctx.moveTo(lastPos.x,lastPos.y); ctx.lineTo(p.x,p.y); ctx.stroke(); lastPos=p; e.preventDefault(); });
+canvas.addEventListener('mouseup', ()=>drawing=false);
+canvas.addEventListener('touchend', ()=>drawing=false);
+$("clearSig").addEventListener('click', ()=> { ctx.clearRect(0,0,canvas.width,canvas.height); showError('sign',false); });
+
+/* ---------- 表單驗證 ---------- */
+function showError(key, show, msg){
+  const el = $(`err-${key}`);
+  if(el){
+    if(show){ el.classList.remove('hidden'); if(msg) el.textContent = msg; }
+    else el.classList.add('hidden');
+  }
+}
+function validateBasic(showErrors=true){
+  let ok=true;
+  // patientId: required, alnum
+  const id = patientIdEl.value.trim();
+  if(!id || !/^[A-Za-z0-9]+$/.test(id)){
+    ok=false; if(showErrors){ $("err-patientId").classList.remove('hidden'); } 
+  } else $("err-patientId").classList.add('hidden');
+
+  if(!patientNameEl.value.trim()){ ok=false; if(showErrors) $("err-patientName").classList.remove('hidden'); } else $("err-patientName").classList.add('hidden');
+
+  if(!/^[0-9+]{6,}$/.test(patientPhoneEl.value.trim())){ ok=false; if(showErrors) $("err-patientPhone").classList.remove('hidden'); } else $("err-patientPhone").classList.add('hidden');
+
+  // signature
+  const hasSig = signatureExists();
+  if(!hasSig){ ok=false; if(showErrors) $("err-sign").classList.remove('hidden'); } else $("err-sign").classList.add('hidden');
+
+  return ok;
+}
+function signatureExists(){
+  // check if any non-transparent pixel exists
+  const img = canvas.toDataURL();
+  // quick heuristic: data length > minimal blank
+  return img.length > 1000;
+}
+
+/* 驗證問卷是否填寫（認知與滿意） */
+function validateQuestions(showErrors=true){
+  let ok=true;
+  // cognitive: for each question, need both before and after
+  const cWraps = cognitiveList.querySelectorAll('.q');
+  cWraps.forEach(q=>{
+    const id = q.id.replace('_wrap','');
+    const before = q.querySelector(`#${id}_before input[type="radio"]:checked`);
+    const after = q.querySelector(`#${id}_after input[type="radio"]:checked`);
+    const err = $(`${id}_err`);
+    if(!before || !after){ ok=false; if(showErrors) err.classList.remove('hidden'); } else err.classList.add('hidden');
+  });
+  // satisfaction
+  const sWraps = satisfactionList.querySelectorAll('.q');
+  sWraps.forEach(q=>{
+    const id = q.id.replace('_wrap','');
+    const any = q.querySelector(`#${id}_choices input[type="radio"]:checked`);
+    const err = $(`${id}_err`);
+    if(!any){ ok=false; if(showErrors) err.classList.remove('hidden'); } else err.classList.add('hidden');
+  });
+  return ok;
+}
+
+/* scroll to first error */
+function scrollToFirstError(){
+  const err = document.querySelector('.error:not(.hidden)');
+  if(err){
+    err.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+/* ---------- 暫存草稿（下載 JSON + localStorage） ---------- */
+function collectFormData(){
+  const data = {};
+  data.meta = {
+    patientId: patientIdEl.value.trim(),
+    patientName: patientNameEl.value.trim(),
+    patientPhone: patientPhoneEl.value.trim(),
+    education: $("education").value,
+    patientLang: $("patientLang").value,
+    fillDate: $("fillDate").value || new Date().toISOString().slice(0,10),
+    filler: $("filler").value,
+    fillerRelation: $("fillerRelation").value,
+    pharmacist: pharmSelect.value || "",
+    pharmacistDisplay: pharmacistDisplay.value || "",
+    eduDate: eduDate.value || "",
+    drug: drugSelect.value || ""
+  };
+  // questions
+  data.cognitive = [];
+  cognitiveList.querySelectorAll('.q').forEach(q=>{
+    const id = q.id.replace('_wrap','');
+    const before = Array.from(q.querySelectorAll(`#${id}_before input[type="radio"]`)).find(i=>i.checked)?.value || null;
+    const after = Array.from(q.querySelectorAll(`#${id}_after input[type="radio"]`)).find(i=>i.checked)?.value || null;
+    data.cognitive.push({title: q.querySelector('strong').textContent, before, after});
+  });
+  data.satisfaction = [];
+  satisfactionList.querySelectorAll('.q').forEach(q=>{
+    const id = q.id.replace('_wrap','');
+    const sel = Array.from(q.querySelectorAll(`#${id}_choices input[type="radio"]`)).find(i=>i.checked)?.value || null;
+    data.satisfaction.push({title: q.querySelector('strong').textContent, selected: sel});
+  });
+  // follow-up
+  data.follow = {
+    agreeCall: $("agreeCall").value,
+    callTimes: Array.from(document.querySelectorAll('input[name="callTime"]:checked')).map(i=>i.value),
+    callOther: $("callOther").value,
+    contactPerson: $("contactPerson").value,
+    contactPhone: $("contactPhone").value
+  };
+  // signature
+  data.signature = canvas.toDataURL('image/png');
+  return data;
+}
+function downloadJSON(obj, filename){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+
+$("btnSaveDraft").addEventListener('click', ()=> {
+  // Save draft: always store data but also perform validation and highlight missing fields and scroll to first missing if any
+  const data = collectFormData();
+  const now = new Date().toISOString().replace(/[:.]/g,'-');
+  const key = `survey_draft_${data.meta.patientId || 'noid'}_${now}`;
+  // save to localStorage map
+  const map = JSON.parse(localStorage.getItem(LS_KEYS.DRAFTS) || "{}");
+  map[key] = data;
+  localStorage.setItem(LS_KEYS.DRAFTS, JSON.stringify(map));
+  // also download json file for portability
+  downloadJSON(data, `survey_draft_${data.meta.patientId || 'noid'}_${now}.json`);
+  // validate and show errors but still saved
+  validateBasic(true);
+  validateQuestions(true);
+  const allGood = validateBasic(false) && validateQuestions(false);
+  if(!allGood){
+    scrollToFirstError();
+    alert("草稿已儲存。注意：本表單尚有未完成項目，請補齊後再按「完成 / 匯出」。");
+  } else {
+    alert("草稿已儲存（並下載 JSON 檔）。");
+  }
+});
+
+/* 開啟草稿：允許上傳檔案並回填（或從 localStorage 選擇） */
+$("btnOpenDraft").addEventListener('click', ()=> {
+  const input = document.createElement('input');
+  input.type='file'; input.accept='.json,application/json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const json = JSON.parse(ev.target.result);
+        fillFromData(json);
+        alert('草稿已匯入並回填表單');
+      } catch(err){
+        alert('讀取草稿失敗，請確認格式正確');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+});
+
+function fillFromData(data){
+  if(!data || !data.meta) return;
+  patientIdEl.value = data.meta.patientId || '';
+  patientNameEl.value = data.meta.patientName || '';
+  patientPhoneEl.value = data.meta.patientPhone || '';
+  $("education").value = data.meta.education || '';
+  $("patientLang").value = data.meta.patientLang || '';
+  $("fillDate").value = data.meta.fillDate || '';
+  $("filler").value = data.meta.filler || 'self';
+  $("fillerRelation").value = data.meta.fillerRelation || '';
+  // pharmacist & drug
+  // if pharmacist exists in list, select, otherwise add to list and select
+  const pharms = JSON.parse(localStorage.getItem(LS_KEYS.PHARMS)||"[]");
+  if(data.meta.pharmacist && !pharms.includes(data.meta.pharmacist)){ pharms.push(data.meta.pharmacist); localStorage.setItem(LS_KEYS.PHARMS, JSON.stringify(pharms)); loadSelects(); }
+  pharmSelect.value = data.meta.pharmacist || '';
+  pharmacistDisplay.value = data.meta.pharmacistDisplay || pharmSelect.value || '';
+  eduDate.value = data.meta.eduDate || '';
+  // drugs
+  const drugs = JSON.parse(localStorage.getItem(LS_KEYS.DRUGS)||"[]");
+  if(data.meta.drug && !drugs.includes(data.meta.drug)){ drugs.push(data.meta.drug); localStorage.setItem(LS_KEYS.DRUGS, JSON.stringify(drugs)); loadSelects(); }
+  drugSelect.value = data.meta.drug || '';
+
+  // questions
+  // cognitive
+  data.cognitive = data.cognitive || [];
+  data.cognitive.forEach((qData, idx)=>{
+    const id = `cog_${idx}`;
+    if(qData.before){
+      const inp = document.querySelector(`#${id}_before input[value="${qData.before}"]`);
+      if(inp) inp.checked = true;
+    }
+    if(qData.after){
+      const inp = document.querySelector(`#${id}_after input[value="${qData.after}"]`);
+      if(inp) inp.checked = true;
+    }
+  });
+  data.satisfaction = data.satisfaction || [];
+  data.satisfaction.forEach((qData, idx)=>{
+    const id = `sat_${idx}`;
+    if(qData.selected){
+      const inp = document.querySelector(`#${id}_choices input[value="${qData.selected}"]`);
+      if(inp) inp.checked = true;
+    }
+  });
+
+  // follow
+  $("agreeCall").value = data.follow?.agreeCall || "no";
+  document.querySelectorAll('input[name="callTime"]').forEach(i=>i.checked=false);
+  (data.follow?.callTimes || []).forEach(t => {
+    const el = document.querySelector(`input[name="callTime"][value="${t}"]`); if(el) el.checked=true;
+  });
+  $("callOther").value = data.follow?.callOther || '';
+  $("contactPerson").value = data.follow?.contactPerson || '';
+  $("contactPhone").value = data.follow?.contactPhone || '';
+
+  // signature
+  if(data.signature){
+    const img = new Image();
+    img.onload = ()=> {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      // draw scaled into canvas client size
+      const ratio = window.devicePixelRatio || 1;
+      // draw at CSS pixel scale (canvas already scaled)
+      ctx.drawImage(img,0,0, canvas.width/ratio, canvas.height/ratio);
+    };
+    img.src = data.signature;
+  }
+
+  // update eduId sync
+  updateEduIdSync();
+}
+
+/* ---------- 完成 / 匯出 功能 ---------- */
+$("btnComplete").addEventListener('click', async ()=>{
+  // validate everything
+  const basicOk = validateBasic(true);
+  const qOk = validateQuestions(true);
+  if(!basicOk || !qOk){
+    scrollToFirstError();
+    alert("表單尚有未完成項目，請依提示補齊後再完成。");
+    return;
+  }
+  // ask export type
+  const wantPDF = confirm("是否要匯出 PDF？按「確定」匯出 PDF，按「取消」略過 PDF（之後會詢問 Excel）。");
+  if(wantPDF){
+    await exportPDF();
+  }
+  const wantExcel = confirm("是否要匯出 Excel？按「確定」匯出 Excel，按「取消」略過。");
+  if(wantExcel){
+    exportExcel();
+  }
+  alert("完成流程結束（檔案若選擇匯出則已下載）。");
+});
+
+/* ---------- PDF 匯出（A4 直式，分頁） ---------- */
+async function exportPDF(){
+  // target element: full form card
+  const el = document.querySelector('.wrap');
+
+  // ensure pharmacist display text fits: enlarge right padding if necessary
+  // Create a clone to render cleanly
+  const clone = el.cloneNode(true);
+  clone.style.boxShadow='none';
+  clone.style.margin='0';
+  clone.style.padding='18px';
+  // remove controls not wanted in pdf (buttons)
+  clone.querySelectorAll('.btns, .top-controls').forEach(n=>n.remove());
+  // add a small header for each page via jsPDF pages
+  document.body.appendChild(clone); // temporarily add to DOM to render properly
+
+  // use html2canvas to render pages. We will generate one tall canvas then split into A4 pages.
+  const opt = {
+    scale: 2,
+    useCORS: true,
+    logging: false,
+    windowWidth: el.scrollWidth
+  };
+  const cam = await html2canvas(clone, opt);
+  const imgData = cam.toDataURL('image/png');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  // convert px to mm (based on canvas size and page width)
+  const pxPerMm = cam.width / (pageWidth * (window.devicePixelRatio || 1));
+  const imgWidthMm = cam.width / pxPerMm;
+  const imgHeightMm = cam.height / pxPerMm;
+
+  // add first page, then if overflow, add pages
+  let position = 0;
+  const pageCanvas = document.createElement('canvas');
+  const pageCtx = pageCanvas.getContext('2d');
+  // compute px per mm for slicing
+  const slicePxHeight = Math.floor(pageHeight * pxPerMm);
+
+  // split and add
+  let y = 0;
+  while(y < cam.height){
+    const h = Math.min(slicePxHeight, cam.height - y);
+    pageCanvas.width = cam.width;
+    pageCanvas.height = h;
+    pageCtx.clearRect(0,0,pageCanvas.width,pageCanvas.height);
+    pageCtx.drawImage(cam, 0, y, cam.width, h, 0, 0, cam.width, h);
+    const data = pageCanvas.toDataURL('image/png');
+    if(y>0) pdf.addPage();
+    pdf.setPage(pdf.getNumberOfPages());
+    pdf.addImage(data, 'PNG', 0, 0, pageWidth, (h/pxPerMm));
+    y += h;
+  }
+
+  // filename
+  const pid = patientIdEl.value.trim() || 'noid';
+  pdf.save(`survey_${pid}_${new Date().toISOString().slice(0,10)}.pdf`);
+  clone.remove();
+}
+
+/* ---------- Excel 匯出（SheetJS） ---------- */
+function exportExcel(){
+  const data = collectFormData();
+  const wb = XLSX.utils.book_new();
+  const meta = [
+    ["病歷號", data.meta.patientId],
+    ["姓名", data.meta.patientName],
+    ["聯絡電話", data.meta.patientPhone],
+    ["藥師", data.meta.pharmacist],
+    ["衛教日期", data.meta.eduDate],
+    ["藥品", data.meta.drug]
+  ];
+  const wsMeta = XLSX.utils.aoa_to_sheet(meta);
+  XLSX.utils.book_append_sheet(wb, wsMeta, "基本資料");
+
+  // cognitive
+  const cogAoA = [["題目","衛教前","衛教後"]];
+  data.cognitive.forEach(q=>{
+    cogAoA.push([q.title, q.before || "", q.after || ""]);
+  });
+  const wsCog = XLSX.utils.aoa_to_sheet(cogAoA);
+  XLSX.utils.book_append_sheet(wb, wsCog, "認知度");
+
+  // satisfaction
+  const satAoA = [["題目","回答"]];
+  data.satisfaction.forEach(q=>{
+    satAoA.push([q.title, q.selected || ""]);
+  });
+  const wsSat = XLSX.utils.aoa_to_sheet(satAoA);
+  XLSX.utils.book_append_sheet(wb, wsSat, "滿意度");
+
+  // follow
+  const followAoA = [
+    ["同意電訪", data.follow.agreeCall],
+    ["電訪時間", (data.follow.callTimes || []).join(", ")],
+    ["電訪其他", data.follow.callOther || ""],
+    ["聯絡人", data.follow.contactPerson || ""],
+    ["聯絡電話", data.follow.contactPhone || ""]
+  ];
+  const wsFollow = XLSX.utils.aoa_to_sheet(followAoA);
+  XLSX.utils.book_append_sheet(wb, wsFollow, "電訪");
+
+  // signature: put data url in a separate sheet cell
+  const wsSig = XLSX.utils.aoa_to_sheet([["簽名(base64)"], [data.signature]]);
+  XLSX.utils.book_append_sheet(wb, wsSig, "簽名");
+
+  const wbout = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+  const blob = new Blob([wbout], {type:'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `survey_${data.meta.patientId || 'noid'}_${new Date().toISOString().slice(0,10)}.xlsx`;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+
+/* ---------- 重置按鈕（確認視窗） ---------- */
+$("btnReset").addEventListener('click', ()=>{
+  const ok = confirm("確認要重置所有表單資料？此動作將清空所有欄位與簽名（會清除臨時草稿存放於此頁的 localStorage 但不刪除下載的檔案）。");
+  if(!ok) return;
+  // clear inputs
+  document.querySelectorAll('input, select, textarea').forEach(i=>{
+    if(i.type === 'checkbox' || i.type === 'radio') i.checked = false;
+    else i.value = '';
+  });
+  // reset selects to defaults
+  $("filler").value = 'self';
+  // clear questions
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  // clear canvas
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // clear errors
+  document.querySelectorAll('.error').forEach(e=>e.classList.add('hidden'));
+  // reset pharmacist display
+  pharmacistDisplay.value = '';
+  // optionally clear localStorage drafts (only ones created by this page)
+  // remove only our drafts map
+  localStorage.removeItem(LS_KEYS.DRAFTS);
+  alert('表單已重置。');
+});
+
+/* ---------- 同步：病歷號 -> 衛教編號 ---------- */
+function updateEduIdSync(){
+  const pid = patientIdEl.value.trim();
+  eduIdSpan.textContent = pid || '—';
+}
+patientIdEl.addEventListener('input', updateEduIdSync);
+
+/* ---------- 小工具：防錯規則 ---------- */
+/* 限制病歷號只能英數 */
+patientIdEl.addEventListener('input', (e)=> {
+  const v = e.target.value;
+  const clean = v.replace(/[^A-Za-z0-9]/g,'');
+  if(v !== clean) e.target.value = clean;
+});
+/* 聯絡電話只允許數字與 + */
+patientPhoneEl.addEventListener('input', (e)=> {
+  const v = e.target.value;
+  const clean = v.replace(/[^\d+]/g,'');
+  if(v !== clean) e.target.value = clean;
+});
+$("contactPhone").addEventListener('input', (e)=> {
+  const v = e.target.value;
+  const clean = v.replace(/[^\d+]/g,'');
+  if(v !== clean) e.target.value = clean;
+});
+
+/* ---------- 初始化畫面值 ---------- */
+(function init(){
+  // set fillDate default to today
+  fillDate.value = new Date().toISOString().slice(0,10);
+  eduDate.value = new Date().toISOString().slice(0,16);
+  // pharmacist select default
+  pharmSelect.addEventListener('change', ()=> pharmacistDisplay.value = pharmSelect.value);
+  pharmacistDisplay.value = pharmSelect.value || '';
+  loadSelects();
+  buildQuestions('tw');
+})();
+
+/* ---------- 最後提醒 ---------- */
+/*
+  重要安全提醒：
+  - 預設資料儲存於使用者瀏覽器（localStorage）或由使用者下載 JSON/PDF/XLSX 檔案。本程式**不會**自動上傳任何病人個資。
+  - 若要把資料存到遠端伺服器，請務必在伺服器端與網路傳輸層加上加密、存取控管與使用者同意流程。
+*/
+
+</script>
+</body>
+</html>
